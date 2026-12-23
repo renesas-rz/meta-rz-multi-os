@@ -1,10 +1,12 @@
---- ./cmake/options.cmake.org	2018-11-27 11:45:30.911733800 +0900
-+++ ./cmake/options.cmake	2018-11-27 11:03:10.026154000 +0900
-@@ -29,6 +29,7 @@
- 
- # handle if '-' in machine name
- string (REPLACE "-" "_" MACHINE ${MACHINE})
-+string (REPLACE ":" "_" MACHINE ${MACHINE})
- 
- if (NOT DEFINED PROJECT_SYSTEM)
-   string (TOLOWER ${CMAKE_SYSTEM_NAME}      PROJECT_SYSTEM)
+diff --git a/cmake/options.cmake b/cmake/options.cmake
+index 13d1b6b..7c925cd 100644
+--- a/cmake/options.cmake
++++ b/cmake/options.cmake
+@@ -46,6 +46,7 @@ string (TOUPPER ${PROJECT_PROCESSOR}      PROJECT_PROCESSOR_UPPER)
+ if (DEFINED MACHINE)
+   # handle if '-' in machine name
+   string (REPLACE "-" "_" MACHINE ${MACHINE})
++  string (REPLACE ":" "_" MACHINE ${MACHINE})
+   message ("-- Machine: ${MACHINE}")
+   string (TOLOWER ${MACHINE}                PROJECT_MACHINE)
+   string (TOUPPER ${MACHINE}                PROJECT_MACHINE_UPPER)

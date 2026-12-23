@@ -54,3 +54,4 @@ do_install:append () {
 		mv "${f}" "${newf}"
 	done
 }
+

@@ -2,7 +2,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
 # List of kernel patches
 SRC_URI:append = " \
-	file://0001-Add-uio-support-for-inter-processor-communication.patch \
+    file://0001-Add-uio-support-for-inter-processor-communication.patch \
 "
 
 SRC_URI:append = " \
@@ -12,24 +12,24 @@ SRC_URI:append = " \
 "
 
 SRC_URI:append = " \
-	${@'file://0005-dts-renesas-Disable-CPU1-and-update-uio-for-target-core.patch \
-	file://0006-Add-support-CA55-fsp.patch' if d.getVar('RPMSG_REMOTE_CORE') == '1' else ''} \
+    ${@'file://0005-dts-renesas-Disable-CPU1-and-update-uio-for-target-core.patch \
+    file://0006-Add-support-CA55-fsp.patch' if d.getVar('RPMSG_REMOTE_CORE') == '1' else ''} \
 "
 
 SRC_URI:append = " \
-	file://0007-dts-renesas-reserve-memory-for-CA55-resource-table.patch \
+    file://0007-dts-renesas-reserve-memory-for-CA55-resource-table.patch \
 "
 
 # Kernel confguration update
 SRC_URI:append = " \
-	file://uio.cfg \
+    file://uio.cfg \
 "
 
 SRC_URI:append = " \
-	${@'file://remoteproc.cfg' if d.getVar('ENABLE_REMOTEPROC') == '1' else ''} \
+    ${@'file://remoteproc.cfg' if d.getVar('ENABLE_REMOTEPROC') == '1' else ''} \
 "
 
 # Add extra device tree A55 support
 KERNEL_DEVICETREE += " \
-	${@'renesas/r9a07g076m48-dev-fsp-a551-support.dtb' if d.getVar('RPMSG_REMOTE_CORE') == '1' else ''} \
+    ${@'renesas/r9a07g076m48-dev-fsp-a551-support.dtb' if d.getVar('RPMSG_REMOTE_CORE') == '1' else ''} \
 "

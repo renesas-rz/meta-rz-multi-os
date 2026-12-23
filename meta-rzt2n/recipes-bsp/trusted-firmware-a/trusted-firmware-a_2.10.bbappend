@@ -2,12 +2,12 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
 # List of TF-A patches
 SRC_URI:append = " \
-	${@'file://0001-CA55-CR52-coldboot-support.patch \
-	    file://0002-Add-bl2-boot-support-firmware-load.patch' if 'RZT2N_CA55_CR52_BL2_BOOT' in d.getVar('MACHINE_FEATURES').split() else ''} \
+    ${@'file://0001-CA55-CR52-coldboot-support.patch \
+    file://0002-Add-bl2-boot-support-firmware-load.patch' if 'RZT2N_CA55_CR52_BL2_BOOT' in d.getVar('MACHINE_FEATURES').split() else ''} \
 "
 
 SRC_URI:append = " \
-	file://0003-Overwrite-cr520-security-attribute-to-secure.patch \
+    file://0003-Overwrite-cr520-security-attribute-to-secure.patch \
 "
 
 # Set EXTRA_FLAGS_rzt2n based on BL2 boot features in MACHINE_FEATURES
